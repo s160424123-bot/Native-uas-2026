@@ -1,4 +1,4 @@
-package com.focusmind.artgallery;
+package com.focusmind.artgallery
 
-public class gallery {
+class gallery {
 }
