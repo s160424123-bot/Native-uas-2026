@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/itemHome"
+        android:enabled="true"
+        android:icon="@drawable/baseline_home_24"
+        android:title="Home"
+        android:visible="true" />
+    <item
+        android:id="@+id/itemExplore"
+        android:enabled="true"
+        android:icon="@drawable/baseline_search_24"
+        android:title="Explore"
+        android:visible="true" />
+    <item
+        android:id="@+id/itemProfile"
+        android:enabled="true"
+        android:icon="@drawable/baseline_person_24"
+        android:title="Profile"
+        android:visible="true" />
+</menu>
