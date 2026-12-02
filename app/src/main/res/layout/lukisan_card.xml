@@ -51,22 +51,19 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/button2"
+                <ImageButton
+                    android:id="@+id/imgShare"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Button"
-                    app:icon="@drawable/baseline_share_24" />
+                    app:srcCompat="@drawable/baseline_share_24" />
 
-                <Button
-                    android:id="@+id/button"
+                <ImageButton
+                    android:id="@+id/imgLike"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Button"
-                    app:icon="@drawable/baseline_star_outline_24" />
-
+                    app:srcCompat="@drawable/baseline_star_outline_24" />
             </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
