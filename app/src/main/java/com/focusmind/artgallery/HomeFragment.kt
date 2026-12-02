@@ -17,6 +17,7 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.json.JSONObject
 
+
 class HomeFragment : Fragment() {
 
     private lateinit var binding: FragmentHomeBinding
