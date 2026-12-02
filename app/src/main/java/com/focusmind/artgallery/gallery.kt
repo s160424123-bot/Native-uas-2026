@@ -15,8 +15,6 @@ data class Painting(
 )
 
 object GalleryData {
-    const val BASE_URL = "http://10.0.2.2/Project_Native/"
-
     var idUser: Int = 0
     var username: String = ""
     var fotoProfil: String = ""
