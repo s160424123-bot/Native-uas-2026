@@ -30,9 +30,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    buildFeatures {
-        compose = true
-    }
 
     buildFeatures {
         viewBinding = true
@@ -48,6 +45,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation("androidx.recyclerview:recyclerview:1.4.0")
+    implementation(libs.firebase.crashlytics.buildtools)
     implementation(libs.material)
     implementation(libs.volley)
     implementation("com.squareup.picasso:picasso:2.71828")
