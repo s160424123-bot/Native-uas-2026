@@ -136,7 +136,7 @@
                 android:text="Available" />
 
             <CheckBox
-                android:id="@+id/checkAvailable5"
+                android:id="@+id/checkGenre3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
