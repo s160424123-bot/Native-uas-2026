@@ -63,7 +63,7 @@ class LoginActivity : AppCompatActivity() {
 
                         val intent = Intent(
                             this@LoginActivity,
-                            HomeActivity::class.java
+                            MainActivity::class.java
                         )
 
                         intent.putExtra("id_user", data.getInt("id_user"))
