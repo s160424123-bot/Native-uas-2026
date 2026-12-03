@@ -1,4 +1,3 @@
-
 package com.focusmind.artgallery
 
 import android.os.Bundle
@@ -18,6 +17,7 @@ import com.focusmind.artgallery.databinding.FragmentHomeBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.json.JSONObject
+import android.content.Intent
 
 class HomeFragment : Fragment() {
 
@@ -40,6 +40,11 @@ class HomeFragment : Fragment() {
         binding.recPainting.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.recPainting.setHasFixedSize(true)
         binding.recPainting.adapter = paintingAdapter
+
+        binding.floatingActionButton.setOnClickListener {
+            val intent = Intent(requireContext(), AddArtworkActivity::class.java)
+            startActivity(intent)
+        }
 
         val sortOptions = arrayOf(
             "Popularity",

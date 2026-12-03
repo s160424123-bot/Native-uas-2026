@@ -54,10 +54,12 @@
 
                 <Button
                     android:id="@+id/btnShare"
-                    style="widget.material3.button.ou"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
                     android:layout_weight="1"
+                    android:padding="10dp"
                     android:text="SHARE"
                     app:icon="@drawable/baseline_share_24" />
 
@@ -68,8 +70,10 @@
 
                 <Button
                     android:id="@+id/btnLike"
+                    style="@style/Widget.Material3.Button.IconButton.Outlined"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
                     android:layout_weight="1"
                     android:text="LIKE"
                     app:icon="@drawable/baseline_star_outline_24" />
