@@ -8,6 +8,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doAfterTextChanged
 import com.android.volley.Request
 import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
@@ -75,16 +76,18 @@ class AddArtworkActivity : AppCompatActivity() {
                 override fun onNothingSelected(parent: AdapterView<*>?) { }
             }
 
-        binding.txtURL.setOnKeyListener { v, keyCode, event ->
-            if (keyCode == KeyEvent.KEYCODE_ENTER) {
-                val url = binding.txtURL.text.toString()
-                val builder = Picasso.Builder(this)
-                builder.listener { picasso, uri, exception ->
-                    exception.printStackTrace()
-                }
-                builder.build().load(url).into(binding.imgPreview)
+        binding.txtURL.doAfterTextChanged { text ->
+            val url = text.toString().trim()
+            if (url.startsWith("http://") || url.startsWith("https://")) {
+                Picasso.get()
+                    .load(url)
+                    .placeholder(R.drawable.gallery)
+                    .error(android.R.drawable.ic_menu_report_image)
+                    .resize(1024, 1024)
+                    .centerInside()
+                    .onlyScaleDown()
+                    .into(binding.imgPreview)
             }
-            true
         }
 
         binding.btnPost.setOnClickListener {

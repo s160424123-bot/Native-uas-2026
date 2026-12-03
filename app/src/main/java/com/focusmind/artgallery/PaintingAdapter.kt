@@ -4,6 +4,7 @@ import android.content.Intent
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.Request
 import com.android.volley.Response
@@ -58,14 +59,12 @@ class PaintingAdapter(
             txtNamaPelukis.text = "By ${painting.username}"
             btnLike.text = likeText(painting)
 
-            // Klik card -> buka DetailActivity
             cardViewLukisan.setOnClickListener {
                 val intent = Intent(context, DetailActivity::class.java)
                 intent.putExtra("id_lukisan", painting.id_lukisan)
                 context.startActivity(intent)
             }
 
-            // Like / unlike -> kirim ke add_like.php
             btnLike.setOnClickListener {
                 val queue = Volley.newRequestQueue(context)
                 val url = GalleryData.BASE_URL + "add_like.php"
@@ -74,11 +73,16 @@ class PaintingAdapter(
                     Response.Listener<String> {
                         Log.d("cekparams", it)
                         val obj = JSONObject(it)
-                        if (obj.getBoolean("success")) {
+                        if (obj.getString("result") == "SUCCESS") {
                             painting.jumlah_like = obj.getInt("jumlah_like")
-                            painting.sudah_like =
-                                if (obj.getString("action") == "liked") 1 else 0
+                            if (obj.getString("action") == "liked") {
+                                painting.sudah_like = 1
+                            } else {
+                                painting.sudah_like = 0
+                            }
                             btnLike.text = likeText(painting)
+                        } else {
+                            Toast.makeText(context, obj.getString("message"), Toast.LENGTH_SHORT).show()
                         }
                     },
                     Response.ErrorListener {
@@ -92,7 +96,6 @@ class PaintingAdapter(
                         return params
                     }
                 }
-
                 queue.add(stringRequest)
             }
             btnShare.setOnClickListener {

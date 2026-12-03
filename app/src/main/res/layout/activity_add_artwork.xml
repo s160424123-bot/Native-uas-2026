@@ -26,6 +26,7 @@
                 style="@style/TextAppearance.Material3.HeadlineLarge"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@color/md_theme_inversePrimary"
                 android:text="ADD POST" />
 
             <TextView
@@ -109,7 +110,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ems="10"
-                android:hint="Enter Valid Image URL"
+                android:hint="Description"
                 android:inputType="text" />
 
             <TextView
@@ -125,7 +126,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:checked="true"
-                android:text="Available" />
+                android:text="Abstarck" />
 
             <CheckBox
                 android:id="@+id/checkGenre2"
@@ -133,7 +134,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:checked="true"
-                android:text="Available" />
+                android:text="Impressionism" />
 
             <CheckBox
                 android:id="@+id/checkGenre3"
@@ -141,7 +142,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:checked="true"
-                android:text="Available" />
+                android:text="Pop art" />
 
             <RadioGroup
                 android:id="@+id/radioAnswer"

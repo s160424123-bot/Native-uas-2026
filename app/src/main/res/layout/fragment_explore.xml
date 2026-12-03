@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,17 +11,35 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <SearchView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginRight="5dp"
-            android:layout_marginBottom="10dp">
+            android:orientation="horizontal">
 
-        </SearchView>
+            <EditText
+                android:id="@+id/searchPainting"
+                android:layout_width="335dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:hint="Search paintings..."
+                android:inputType="text"
+                android:padding="12dp" />
+
+            <Button
+                android:id="@+id/btnSearch"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginRight="5dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                app:icon="@drawable/baseline_search_24"
+                app:iconGravity="textEnd" />
+        </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvExplore"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
     </LinearLayout>

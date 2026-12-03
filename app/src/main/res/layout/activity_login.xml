@@ -5,7 +5,6 @@
     android:id="@+id/login"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/brown_beige"
     tools:context=".LoginActivity">
 
     <TextView
@@ -17,7 +16,6 @@
         android:layout_marginTop="28dp"
         android:layout_marginEnd="16dp"
         android:text="ART GALLERY"
-        android:textColor="@color/brown"
         android:textStyle="bold|italic"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -28,7 +26,7 @@
         android:layout_width="0dp"
         android:layout_height="22dp"
         android:layout_marginTop="12dp"
-        android:background="@color/brown_caramel"
+        android:background="@color/md_theme_inversePrimary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView4" />
@@ -67,17 +65,13 @@
 
     <Button
         android:id="@+id/btnLogin"
-        style="@style/Widget.Material3.Button.IconButton"
+        style="@style/Widget.Material3.Button.IconButton.Outlined"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="50dp"
         android:layout_marginEnd="16dp"
-        android:backgroundTint="@color/brown_caramel"
         android:text="LOGIN"
-        android:textColor="@color/brown_beige"
-        android:textColorHighlight="@color/brown"
-        android:textColorLink="@color/brown"
         android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -89,7 +83,7 @@
         android:layout_width="0dp"
         android:layout_height="22dp"
         android:layout_marginBottom="16dp"
-        android:background="@color/brown_caramel"
+        android:background="@color/md_theme_inversePrimary"
         app:layout_constraintBottom_toTopOf="@+id/textView5"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -102,7 +96,6 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="24dp"
         android:text="Kelompok FocusMind"
-        android:textColor="@color/brown"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

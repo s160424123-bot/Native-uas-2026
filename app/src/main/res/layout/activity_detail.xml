@@ -17,6 +17,7 @@
             android:id="@+id/txtJudul"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/md_theme_inversePrimary"
             android:text="Nama lukisan"
             android:textColor="#000000"
             android:textSize="22sp"
@@ -40,10 +41,11 @@
 
         <!-- Info lukisan -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="Info lukisan"
+            android:background="@color/md_theme_inversePrimary"
+            android:text="Informasi Lukisan :"
             android:textColor="#000000"
             android:textSize="18sp"
             android:textStyle="bold" />
