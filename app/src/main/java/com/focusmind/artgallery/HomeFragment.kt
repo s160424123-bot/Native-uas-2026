@@ -1,6 +1,6 @@
 package com.focusmind.artgallery
 
-
+import Painting
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -13,9 +13,11 @@ import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.focusmind.artgallery.databinding.FragmentHomeBinding
+import com.google.firebase.crashlytics.buildtools.reloc.com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.json.JSONObject
+
 
 
 class HomeFragment : Fragment() {
@@ -44,7 +46,7 @@ class HomeFragment : Fragment() {
                     val data = obj.getJSONArray("data")
                     val sType = object : TypeToken<List<Painting>>() {}.type
                     paintings = Gson().fromJson(data.toString(), sType) as ArrayList<Painting>
-                    //updateList()
+                    updateList()
                 }
             },
             Response.ErrorListener {
@@ -53,12 +55,12 @@ class HomeFragment : Fragment() {
         q.add(stringRequest)
     }
 
-//    fun updateList() {
-//        val lm = GridLayoutManager(activity, 2)
-//        with(binding.recPainting) {
-//            layoutManager = lm
-//            setHasFixedSize(true)
-//            adapter = PaintingAdapter(paintings)
-//        }
-//    }
+    fun updateList() {
+        val lm = GridLayoutManager(activity, 2)
+        with(binding.recPainting) {
+            layoutManager = lm
+            setHasFixedSize(true)
+            adapter = PaintingAdapter(paintings)
+        }
+    }
 }
