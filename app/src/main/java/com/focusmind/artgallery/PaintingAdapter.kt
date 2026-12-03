@@ -13,8 +13,9 @@ import com.focusmind.artgallery.databinding.LukisanCardBinding
 import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
-class PaintingAdapter(val paintings: ArrayList<Painting>) :
-    RecyclerView.Adapter<PaintingAdapter.PaintingViewHolder>() {
+class PaintingAdapter(
+    private val paintings: ArrayList<Painting>
+) : RecyclerView.Adapter<PaintingAdapter.PaintingViewHolder>() {
 
     class PaintingViewHolder(val binding: LukisanCardBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -30,23 +31,29 @@ class PaintingAdapter(val paintings: ArrayList<Painting>) :
         val context = holder.itemView.context
         val painting = paintings[position]
 
-        // Gambar: Template = drawable di app, External Image = URL (Picasso)
-        if (painting.jenis_gambar == "Template") {
-            val imgId = context.resources.getIdentifier(
-                painting.gambar, "drawable", context.packageName
-            )
-            if (imgId != 0) {
-                holder.binding.imgLukisan.setImageResource(imgId)
-            } else {
-                holder.binding.imgLukisan.setImageResource(R.drawable.gallery)
-            }
-        } else {
-            val builder = Picasso.Builder(context)
-            builder.listener { _, _, exception -> exception.printStackTrace() }
-            builder.build().load(painting.gambar).into(holder.binding.imgLukisan)
-        }
-
         with(holder.binding) {
+
+            if (painting.jenis_gambar == "Template") {
+                val imgId = context.resources.getIdentifier(
+                    painting.gambar,
+                    "drawable",
+                    context.packageName
+                )
+
+                if (imgId != 0) {
+                    imgLukisan.setImageResource(imgId)
+                } else {
+                    imgLukisan.setImageResource(R.drawable.gallery)
+                }
+
+            } else {
+                Picasso.get()
+                    .load(painting.gambar)
+                    .placeholder(R.drawable.gallery)
+                    .error(R.drawable.gallery)
+                    .into(imgLukisan)
+            }
+
             txtNamaLukisan.text = painting.judul
             txtNamaPelukis.text = "oleh ${painting.username}"
             btnLike.text = likeText(painting)
@@ -60,7 +67,7 @@ class PaintingAdapter(val paintings: ArrayList<Painting>) :
 
             // Like / unlike -> kirim ke add_like.php
             btnLike.setOnClickListener {
-                val q = Volley.newRequestQueue(context)
+                val queue = Volley.newRequestQueue(context)
                 val url = GalleryData.BASE_URL + "add_like.php"
                 val stringRequest = object : StringRequest(
                     Request.Method.POST, url,
@@ -85,7 +92,8 @@ class PaintingAdapter(val paintings: ArrayList<Painting>) :
                         return params
                     }
                 }
-                q.add(stringRequest)
+
+                queue.add(stringRequest)
             }
             btnShare.setOnClickListener {
                 val sendIntent: Intent = Intent()
