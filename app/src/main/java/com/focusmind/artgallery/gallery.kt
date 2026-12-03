@@ -6,12 +6,12 @@ data class Painting(
     var username: String,
     var judul: String,
     var kategori: String,
-    var jenis_gambar: String,   // "Template" atau "External Image"
-    var gambar: String,         // nama drawable atau URL
+    var jenis_gambar: String,
+    var gambar: String,
     var deskripsi: String,
     var created_at: String,
     var jumlah_like: Int,
-    var sudah_like: Int         // 1 = user ini sudah like
+    var sudah_like: Int
 )
 
 object GalleryData {

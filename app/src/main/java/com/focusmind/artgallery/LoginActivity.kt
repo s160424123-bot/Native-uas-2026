@@ -43,7 +43,7 @@ class LoginActivity : AppCompatActivity() {
                 val obj = JSONObject(it)
                 if (obj.getBoolean("success")) {
                     val data = obj.getJSONObject("data")
-                    val intent = Intent(this@LoginActivity, HomeActivity::class.java)
+                    val intent = Intent(this@LoginActivity, MainActivity::class.java)
                     intent.putExtra("id_user", data.getInt("id_user"))
                     intent.putExtra("username", data.getString("username"))
                     intent.putExtra("foto_profil", data.optString("foto_profil", ""))
