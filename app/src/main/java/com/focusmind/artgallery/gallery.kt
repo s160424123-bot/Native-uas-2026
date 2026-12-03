@@ -1,4 +1,3 @@
-
 package com.focusmind.artgallery
 
 data class Painting(
@@ -16,9 +15,7 @@ data class Painting(
 )
 
 object GalleryData {
-
-    const val BASE_URL =
-        "http://10.0.2.2/Project_Native_php/Project_Native/"
+    const val BASE_URL = "http://10.0.2.2/Project_Native/"
 
     var idUser: Int = 0
     var username: String = ""
