@@ -49,8 +49,7 @@ class PaintingAdapter(val paintings: ArrayList<Painting>) :
         with(holder.binding) {
             txtNamaLukisan.text = painting.judul
             txtNamaPelukis.text = "oleh ${painting.username}"
-            //txtKategori.text = painting.kategori
-            btnLike.setImageResource(likeText(painting))
+            btnLike.text = likeText(painting)
 
             // Klik card -> buka DetailActivity
             cardViewLukisan.setOnClickListener {
@@ -72,7 +71,7 @@ class PaintingAdapter(val paintings: ArrayList<Painting>) :
                             painting.jumlah_like = obj.getInt("jumlah_like")
                             painting.sudah_like =
                                 if (obj.getString("action") == "liked") 1 else 0
-                            btnLike.setImageResource(likeText(painting))
+                            btnLike.text = likeText(painting)
                         }
                     },
                     Response.ErrorListener {
@@ -88,7 +87,7 @@ class PaintingAdapter(val paintings: ArrayList<Painting>) :
                 }
                 q.add(stringRequest)
             }
-            binding.btnShare.setOnClickListener {
+            btnShare.setOnClickListener {
                 val sendIntent: Intent = Intent()
                 sendIntent.action = Intent.ACTION_SEND
                 sendIntent.putExtra(Intent.EXTRA_TEXT,"Painting \"${painting.judul}\" painted by ${painting.username}")
@@ -103,10 +102,8 @@ class PaintingAdapter(val paintings: ArrayList<Painting>) :
         return paintings.size
     }
 
-    private fun likeText(painting: Painting): Int {
-//        return if (painting.sudah_like == 1) "♥ ${painting.jumlah_like}"
-//        else "♡ ${painting.jumlah_like}"
-        return if (painting.sudah_like == 1) R.drawable.baseline_star_rate_24
-        else R.drawable.baseline_star_outline_24
+    private fun likeText(painting: Painting): String {
+        return if (painting.sudah_like == 1) "★ LIKE"
+        else "☆ LIKE"
     }
 }
