@@ -55,7 +55,7 @@ class PaintingAdapter(
             }
 
             txtNamaLukisan.text = painting.judul
-            txtNamaPelukis.text = "oleh ${painting.username}"
+            txtNamaPelukis.text = "By ${painting.username}"
             btnLike.text = likeText(painting)
 
             // Klik card -> buka DetailActivity
@@ -111,7 +111,7 @@ class PaintingAdapter(
     }
 
     private fun likeText(painting: Painting): String {
-        return if (painting.sudah_like == 1) "★ LIKE"
-        else "☆ LIKE"
+        return if (painting.sudah_like == 1) "★ ${painting.jumlah_like}"
+        else "☆ ${painting.jumlah_like}"
     }
 }

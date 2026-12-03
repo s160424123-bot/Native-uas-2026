@@ -1,11 +1,14 @@
 
 package com.focusmind.artgallery
 
+import android.R
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import com.android.volley.Request
@@ -50,6 +53,75 @@ class HomeFragment : Fragment() {
         binding.recPainting.setHasFixedSize(true)
 
         getPainting()
+        val sortOptions = arrayOf(
+            "Popularity",
+            "Update Date",
+            "Author Name (A-Z)",
+            "Painting Name (A-Z)"
+        )
+
+        val adapter = ArrayAdapter(
+            requireContext(),
+            R.layout.simple_spinner_item,
+            sortOptions
+        )
+
+        adapter.setDropDownViewResource(
+            android.R.layout.simple_spinner_dropdown_item
+        )
+
+        binding.spinSortPainting.adapter = adapter
+        binding.spinSortPainting.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+
+                override fun onItemSelected(
+                    parent: AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    sortPainting(position)
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>?) {
+                }
+            }
+    }
+
+    private fun sortPainting(position: Int) {
+
+        when (position) {
+
+            0 -> {
+                // Popularity: most likes first
+                paintings.sortByDescending {
+                    it.jumlah_like
+                }
+            }
+
+            1 -> {
+                // Update Date: newest first
+                paintings.sortByDescending {
+                    it.created_at
+                }
+            }
+
+            2 -> {
+                // Author Name: A-Z
+                paintings.sortBy {
+                    it.username.lowercase()
+                }
+            }
+
+            3 -> {
+                // Painting Name: A-Z
+                paintings.sortBy {
+                    it.judul.lowercase()
+                }
+            }
+        }
+
+        PaintingAdapter.notifyDataSetChanged()
     }
 
     private fun getPainting() {
