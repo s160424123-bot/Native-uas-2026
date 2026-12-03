@@ -1,6 +1,6 @@
-
 package com.focusmind.artgallery
 
+import Painting
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -9,107 +9,58 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import com.android.volley.Request
+import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.focusmind.artgallery.databinding.FragmentHomeBinding
+import com.google.firebase.crashlytics.buildtools.reloc.com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.json.JSONObject
 
+
+
 class HomeFragment : Fragment() {
 
-    private var _binding: FragmentHomeBinding? = null
-    private val binding get() = _binding!!
-
-    private var paintings: ArrayList<Painting> = arrayListOf()
+    private lateinit var binding: FragmentHomeBinding
+    var paintings: ArrayList<Painting> = ArrayList()
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
+        inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
-        _binding = FragmentHomeBinding.inflate(
-            inflater,
-            container,
-            false
-        )
-
+        binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
 
-    override fun onViewCreated(
-        view: View,
-        savedInstanceState: Bundle?
-    ) {
-        super.onViewCreated(view, savedInstanceState)
-
-        binding.recPainting.layoutManager =
-            GridLayoutManager(requireContext(), 2)
-
-        binding.recPainting.setHasFixedSize(true)
-
-        getPainting()
-    }
-
-    private fun getPainting() {
-
-        val queue = Volley.newRequestQueue(requireContext())
-
-        val url = GalleryData.BASE_URL + "get_lukisan.php"
-
-        val request = StringRequest(
-            Request.Method.POST,
-            url,
-
-            { response ->
-
-                Log.d("apiresult", "Response lukisan: $response")
-
-                try {
-                    val obj = JSONObject(response)
-
-                    if (obj.getString("result") == "SUCCESS") {
-
-                        val data = obj.getJSONArray("data")
-
-                        val type = object :
-                            TypeToken<ArrayList<Painting>>() {}.type
-
-                        paintings = Gson().fromJson(
-                            data.toString(),
-                            type
-                        )
-
-                        binding.recPainting.adapter =
-                            PaintingAdapter(paintings)
-
-                    } else {
-                        Log.e("apiresult", "Gagal mengambil lukisan")
-                    }
-
-                } catch (e: Exception) {
-                    Log.e(
-                        "apiresult",
-                        "Parsing error: ${e.message}"
-                    )
+    override fun onResume() {
+        super.onResume()
+        val q = Volley.newRequestQueue(activity)
+        val url = "http://10.0.2.2/artgallery/get_paintings.php"
+        val stringRequest = StringRequest(
+            Request.Method.POST, url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "SUCCESS") {
+                    val data = obj.getJSONArray("data")
+                    val sType = object : TypeToken<List<Painting>>() {}.type
+                    paintings = Gson().fromJson(data.toString(), sType) as ArrayList<Painting>
+                    updateList()
                 }
             },
-
-            { error ->
-                Log.e(
-                    "apiresult",
-                    "Volley error: ${error.message}"
-                )
-            }
-        )
-
-        queue.add(request)
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+            })
+        q.add(stringRequest)
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+    fun updateList() {
+        val lm = GridLayoutManager(activity, 2)
+        with(binding.recPainting) {
+            layoutManager = lm
+            setHasFixedSize(true)
+            adapter = PaintingAdapter(paintings)
+        }
     }
 }
-

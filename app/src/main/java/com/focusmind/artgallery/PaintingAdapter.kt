@@ -13,9 +13,8 @@ import com.focusmind.artgallery.databinding.LukisanCardBinding
 import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
-class PaintingAdapter(
-    private val paintings: ArrayList<Painting>
-) : RecyclerView.Adapter<PaintingAdapter.PaintingViewHolder>() {
+class PaintingAdapter(val paintings: ArrayList<Painting>) :
+    RecyclerView.Adapter<PaintingAdapter.PaintingViewHolder>() {
 
     class PaintingViewHolder(val binding: LukisanCardBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -31,32 +30,27 @@ class PaintingAdapter(
         val context = holder.itemView.context
         val painting = paintings[position]
 
-        with(holder.binding) {
-
-            if (painting.jenis_gambar == "Template") {
-                val imgId = context.resources.getIdentifier(
-                    painting.gambar,
-                    "drawable",
-                    context.packageName
-                )
-
-                if (imgId != 0) {
-                    imgLukisan.setImageResource(imgId)
-                } else {
-                    imgLukisan.setImageResource(R.drawable.gallery)
-                }
-
+        // Gambar: Template = drawable di app, External Image = URL (Picasso)
+        if (painting.jenis_gambar == "Template") {
+            val imgId = context.resources.getIdentifier(
+                painting.gambar, "drawable", context.packageName
+            )
+            if (imgId != 0) {
+                holder.binding.imgLukisan.setImageResource(imgId)
             } else {
-                Picasso.get()
-                    .load(painting.gambar)
-                    .placeholder(R.drawable.gallery)
-                    .error(R.drawable.gallery)
-                    .into(imgLukisan)
+                holder.binding.imgLukisan.setImageResource(R.drawable.gallery)
             }
+        } else {
+            val builder = Picasso.Builder(context)
+            builder.listener { _, _, exception -> exception.printStackTrace() }
+            builder.build().load(painting.gambar).into(holder.binding.imgLukisan)
+        }
 
+        with(holder.binding) {
             txtNamaLukisan.text = painting.judul
             txtNamaPelukis.text = "oleh ${painting.username}"
-            btnLike.text = likeText(painting)
+            //txtKategori.text = painting.kategori
+            btnLike.setImageResource(likeText(painting))
 
             // Klik card -> buka DetailActivity
             cardViewLukisan.setOnClickListener {
@@ -67,7 +61,7 @@ class PaintingAdapter(
 
             // Like / unlike -> kirim ke add_like.php
             btnLike.setOnClickListener {
-                val queue = Volley.newRequestQueue(context)
+                val q = Volley.newRequestQueue(context)
                 val url = GalleryData.BASE_URL + "add_like.php"
                 val stringRequest = object : StringRequest(
                     Request.Method.POST, url,
@@ -78,7 +72,7 @@ class PaintingAdapter(
                             painting.jumlah_like = obj.getInt("jumlah_like")
                             painting.sudah_like =
                                 if (obj.getString("action") == "liked") 1 else 0
-                            btnLike.text = likeText(painting)
+                            btnLike.setImageResource(likeText(painting))
                         }
                     },
                     Response.ErrorListener {
@@ -92,10 +86,9 @@ class PaintingAdapter(
                         return params
                     }
                 }
-
-                queue.add(stringRequest)
+                q.add(stringRequest)
             }
-            btnShare.setOnClickListener {
+            binding.btnShare.setOnClickListener {
                 val sendIntent: Intent = Intent()
                 sendIntent.action = Intent.ACTION_SEND
                 sendIntent.putExtra(Intent.EXTRA_TEXT,"Painting \"${painting.judul}\" painted by ${painting.username}")
@@ -110,8 +103,10 @@ class PaintingAdapter(
         return paintings.size
     }
 
-    private fun likeText(painting: Painting): String {
-        return if (painting.sudah_like == 1) "★ LIKE"
-        else "☆ LIKE"
+    private fun likeText(painting: Painting): Int {
+//        return if (painting.sudah_like == 1) "♥ ${painting.jumlah_like}"
+//        else "♡ ${painting.jumlah_like}"
+        return if (painting.sudah_like == 1) R.drawable.baseline_star_rate_24
+        else R.drawable.baseline_star_outline_24
     }
 }
