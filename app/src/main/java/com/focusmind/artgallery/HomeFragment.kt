@@ -1,3 +1,4 @@
+
 package com.focusmind.artgallery
 
 import android.os.Bundle
@@ -157,3 +158,4 @@ class HomeFragment : Fragment() {
         _binding = null
     }
 }
+

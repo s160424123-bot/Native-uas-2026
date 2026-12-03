@@ -12,8 +12,14 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Order by :" />
+
         <Spinner
-            android:id="@+id/spinnerOrder"
+            android:id="@+id/spinSortPainting"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
