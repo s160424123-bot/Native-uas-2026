@@ -34,19 +34,22 @@ class LoginActivity : AppCompatActivity() {
 
     private fun login(username: String, password: String) {
         val q = Volley.newRequestQueue(this)
-        val url = "http://10.0.2.2/Project_Native/login.php"
+        val url = GalleryData.BASE_URL + "login.php"
 
         val stringReq = object : StringRequest(
             Request.Method.POST, url,
             Response.Listener {
                 Log.d("apiresult", it)
                 val obj = JSONObject(it)
-                if (obj.getBoolean("success")) {
+                if (obj.getString("result") == "SUCCESS") {
                     val data = obj.getJSONObject("data")
+
+                    // Simpan user login ke Singleton
+                    GalleryData.idUser = data.getInt("id_user")
+                    GalleryData.username = data.getString("username")
+                    GalleryData.fotoProfil = data.getString("foto_profil")
+
                     val intent = Intent(this@LoginActivity, HomeActivity::class.java)
-                    intent.putExtra("id_user", data.getInt("id_user"))
-                    intent.putExtra("username", data.getString("username"))
-                    intent.putExtra("foto_profil", data.optString("foto_profil", ""))
                     startActivity(intent)
                     finish()
                 } else {
@@ -54,8 +57,8 @@ class LoginActivity : AppCompatActivity() {
                 }
             },
             Response.ErrorListener {
-                Log.e("apiresult", "error: $it | status: ${it.networkResponse?.statusCode}")
-                Toast.makeText(this@LoginActivity, "Error: $it", Toast.LENGTH_LONG).show()
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(this@LoginActivity, "Gagal terhubung ke server", Toast.LENGTH_SHORT).show()
             }
         ) {
             override fun getParams(): MutableMap<String, String> {
@@ -65,11 +68,6 @@ class LoginActivity : AppCompatActivity() {
                 return params
             }
         }
-        stringReq.retryPolicy = com.android.volley.DefaultRetryPolicy(
-            10000, // timeout 10 detik
-            0,     // tanpa retry
-            1f
-        )
         q.add(stringReq)
     }
 }

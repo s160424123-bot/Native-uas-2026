@@ -15,7 +15,7 @@
         android:theme="@style/Theme.ArtGallery"
         android:usesCleartextTraffic="true">
         <activity
-            android:name=".LoginActivity"
+            android:name=".AddArtworkActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -30,7 +30,7 @@
             android:name=".DetailActivity"
             android:exported="false" />
         <activity
-            android:name=".AddArtworkActivity"
+            android:name=".LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
