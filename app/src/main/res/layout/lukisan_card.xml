@@ -54,6 +54,7 @@
 
                 <Button
                     android:id="@+id/btnShare"
+                    style="widget.material3.button.ou"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"

@@ -1,4 +1,3 @@
-
 package com.focusmind.artgallery
 
 import android.os.Bundle
@@ -18,10 +17,10 @@ import org.json.JSONObject
 
 class ProfileFragment : Fragment() {
 
-    private var _binding: FragmentProfileBinding? = null
-    private val binding get() = _binding!!
+    private lateinit var binding: FragmentProfileBinding
+
     private var idUser: Int = 0
-    private var username: String = ""
+    private var username: String = "User"
     private var paintings: ArrayList<Painting> = arrayListOf()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,9 +35,12 @@ class ProfileFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentProfileBinding.inflate(
-            inflater, container, false
+        binding = FragmentProfileBinding.inflate(
+            inflater,
+            container,
+            false
         )
+
         return binding.root
     }
 
@@ -49,10 +51,14 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.txtNama.text = username
-        binding.recyler.layoutManager =
-            GridLayoutManager(requireContext(), 2)
+        binding.recyler.layoutManager = GridLayoutManager(
+            requireContext(),
+            2
+        )
 
         binding.recyler.setHasFixedSize(true)
+        binding.txtArtLikes.text = "Total Likes: 0"
+        binding.recyler.adapter = PaintingAdapter(arrayListOf())
 
         getMyPaintings()
     }
@@ -68,6 +74,7 @@ class ProfileFragment : Fragment() {
             url,
 
             { response ->
+
                 try {
                     val obj = JSONObject(response)
 
@@ -98,16 +105,30 @@ class ProfileFragment : Fragment() {
                             PaintingAdapter(paintings)
 
                     } else {
+
+                        paintings.clear()
+
                         binding.txtArtLikes.text = "Total Likes: 0"
+
+                        binding.recyler.adapter =
+                            PaintingAdapter(arrayListOf())
                     }
 
                 } catch (e: Exception) {
-                    Log.e("ProfileFragment", "Parsing error: ${e.message}")
+
+                    Log.e(
+                        "ProfileFragment",
+                        "Parsing error: ${e.message}"
+                    )
                 }
             },
 
             { error ->
-                Log.e("ProfileFragment", "Volley error: ${error.message}")
+
+                Log.e(
+                    "ProfileFragment",
+                    "Volley error: ${error.message}"
+                )
             }
 
         ) {}
@@ -115,23 +136,25 @@ class ProfileFragment : Fragment() {
         queue.add(request)
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
-    }
-
     companion object {
 
         private const val ARG_ID_USER = "id_user"
         private const val ARG_USERNAME = "username"
 
-        fun newInstance(idUser: Int, username: String) =
-            ProfileFragment().apply {
-                arguments = Bundle().apply {
-                    putInt(ARG_ID_USER, idUser)
-                    putString(ARG_USERNAME, username)
-                }
+        fun newInstance(
+            idUser: Int,
+            username: String
+        ): ProfileFragment {
+
+            val fragment = ProfileFragment()
+
+            fragment.arguments = Bundle().apply {
+                putInt(ARG_ID_USER, idUser)
+                putString(ARG_USERNAME, username)
             }
+
+            return fragment
+        }
     }
 }
 
