@@ -1,6 +1,5 @@
 package com.focusmind.artgallery
 
-import Painting
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -13,12 +12,9 @@ import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.focusmind.artgallery.databinding.FragmentHomeBinding
-import com.google.firebase.crashlytics.buildtools.reloc.com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.json.JSONObject
-
-
 
 class HomeFragment : Fragment() {
 
@@ -36,8 +32,8 @@ class HomeFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         val q = Volley.newRequestQueue(activity)
-        val url = "http://10.0.2.2/artgallery/get_paintings.php"
-        val stringRequest = StringRequest(
+        val url = GalleryData.BASE_URL + "get_lukisan.php"
+        val stringRequest = object : StringRequest(
             Request.Method.POST, url,
             Response.Listener<String> {
                 Log.d("apiresult", it)
@@ -51,7 +47,15 @@ class HomeFragment : Fragment() {
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
-            })
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = HashMap<String, String>()
+                params["id_user"] = GalleryData.idUser.toString()
+                params["sort"] = "newest"
+                return params
+            }
+        }
         q.add(stringRequest)
     }
 
