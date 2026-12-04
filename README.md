@@ -1,4 +1,5 @@
 Nama Kelompok : FocusMind
+
 Nama Anggota : Joescelin Aprillya Djiu / 160424123, Pricillia Celine Sugianto / 160424124, Dina Amelia Binti Piyan Sopian / 160424175
 
 Penggunaan Aplikasi :
