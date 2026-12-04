@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import com.android.volley.Request
@@ -18,9 +19,9 @@ import org.json.JSONObject
 
 class ExploreFragment : Fragment() {
 
-    private var _binding: FragmentExploreBinding? = null
-    private val binding get() = _binding!!
     private var paintings: ArrayList<Painting> = arrayListOf()
+
+    private lateinit var binding: FragmentExploreBinding
     private lateinit var paintingAdapter: PaintingAdapter
 
     override fun onCreateView(
@@ -28,9 +29,7 @@ class ExploreFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentExploreBinding.inflate(
-            inflater, container, false
-        )
+        binding = FragmentExploreBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -39,75 +38,56 @@ class ExploreFragment : Fragment() {
 
         paintingAdapter = PaintingAdapter(paintings)
 
-        binding.rvExplore.layoutManager =
-            GridLayoutManager(requireContext(), 2)
+        with(binding) {
+            rvExplore.layoutManager = GridLayoutManager(requireContext(), 2)
+            rvExplore.setHasFixedSize(true)
+            rvExplore.adapter = paintingAdapter
 
-        binding.rvExplore.setHasFixedSize(true)
-        binding.rvExplore.adapter = paintingAdapter
+            btnSearch.setOnClickListener {
+                val keyword = searchPainting.text.toString().trim()
+                Log.d("searchresult", "Tombol search ditekan, keyword = '$keyword'")
 
-        getPainting()
-
-        binding.btnSearch.setOnClickListener {
-
-            val keyword = binding.searchPainting.text.toString().trim()
-
-            if (keyword.isNotEmpty()) {
-                searchPainting(keyword)
-            } else {
-                getPainting()
+                if (keyword.isNotEmpty()) {
+                    searchPainting(keyword)
+                } else {
+                    getPainting()
+                }
             }
         }
+
+        getPainting()
     }
 
     private fun getPainting() {
-
         val q = Volley.newRequestQueue(requireContext())
         val url = GalleryData.BASE_URL + "get_lukisan.php"
 
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
-
             Response.Listener<String> { response ->
-
+                if (!isAdded) return@Listener
                 Log.d("apiresult", response)
-
-                if (_binding == null) return@Listener
 
                 try {
                     val obj = JSONObject(response)
 
                     if (obj.optBoolean("success")) {
-
-                        val data = obj.getJSONArray("data")
-                        val sType = object : TypeToken<List<Painting>>() {}.type
-                        paintings.clear()
-
-                        paintings.addAll(
-                            Gson().fromJson(data.toString(), sType)
-                        )
-                        paintingAdapter.notifyDataSetChanged()
-
+                        showPaintings(obj)
                     } else {
                         paintings.clear()
                         paintingAdapter.notifyDataSetChanged()
                     }
-
                 } catch (e: Exception) {
                     Log.e("apiresult", "Parsing error: ${e.message}")
                 }
             },
-
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
             }
-
         ) {
             override fun getParams(): MutableMap<String, String> {
-
                 val params = HashMap<String, String>()
-
                 params["id_user"] = GalleryData.idUser.toString()
-
                 return params
             }
         }
@@ -116,62 +96,45 @@ class ExploreFragment : Fragment() {
     }
 
     private fun searchPainting(keyword: String) {
-
         val q = Volley.newRequestQueue(requireContext())
         val url = GalleryData.BASE_URL + "search_lukisan.php"
 
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
-
             Response.Listener<String> { response ->
-
+                if (!isAdded) return@Listener
                 Log.d("searchresult", response)
-
-                if (_binding == null) return@Listener
 
                 try {
                     val obj = JSONObject(response)
 
                     if (obj.optBoolean("success")) {
+                        showPaintings(obj)
 
-                        val data = obj.getJSONArray("data")
-
-                        val sType =
-                            object : TypeToken<List<Painting>>() {}.type
-
-                        paintings.clear()
-
-                        paintings.addAll(
-                            Gson().fromJson(data.toString(), sType)
-                        )
-
-                        paintingAdapter.notifyDataSetChanged()
-
+                        if (paintings.isEmpty()) {
+                            toast("Lukisan tidak ditemukan")
+                        }
                     } else {
-
                         paintings.clear()
                         paintingAdapter.notifyDataSetChanged()
 
-                        Log.d("searchresult", "No paintings found")
+                        Log.e("searchresult", "Respons tidak sesuai: $response")
+                        toast(obj.optString("message", "Lukisan tidak ditemukan"))
                     }
-
                 } catch (e: Exception) {
                     Log.e("searchresult", "Parsing error: ${e.message}")
+                    toast("Respons server tidak valid")
                 }
             },
-
             Response.ErrorListener {
                 Log.e("searchresult", it.message.toString())
+                if (isAdded) toast("Gagal terhubung ke server")
             }
-
         ) {
             override fun getParams(): MutableMap<String, String> {
-
                 val params = HashMap<String, String>()
-
                 params["keyword"] = keyword
                 params["id_user"] = GalleryData.idUser.toString()
-
                 return params
             }
         }
@@ -179,14 +142,22 @@ class ExploreFragment : Fragment() {
         q.add(stringRequest)
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+    private fun showPaintings(obj: JSONObject) {
+        val data = obj.getJSONArray("data")
+        val sType = object : TypeToken<List<Painting>>() {}.type
+
+        paintings.clear()
+        paintings.addAll(Gson().fromJson(data.toString(), sType))
+        paintingAdapter.notifyDataSetChanged()
     }
 
+    private fun toast(message: String) {
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+    }
+
+
     companion object {
-        fun newInstance(): ExploreFragment {
-            return ExploreFragment()
-        }
+        @JvmStatic
+        fun newInstance() = ExploreFragment()
     }
 }

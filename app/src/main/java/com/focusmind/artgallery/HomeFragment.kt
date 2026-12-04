@@ -1,5 +1,6 @@
 package com.focusmind.artgallery
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -17,47 +18,64 @@ import com.focusmind.artgallery.databinding.FragmentHomeBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.json.JSONObject
-import android.content.Intent
 
 class HomeFragment : Fragment() {
 
-    private var _binding: FragmentHomeBinding? = null
-    private val binding get() = _binding!!
     private var paintings: ArrayList<Painting> = arrayListOf()
+
+    private lateinit var binding: FragmentHomeBinding
     private lateinit var paintingAdapter: PaintingAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?){
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        paintingAdapter = PaintingAdapter(paintings)
-        binding.recPainting.layoutManager = GridLayoutManager(requireContext(), 2)
-        binding.recPainting.setHasFixedSize(true)
-        binding.recPainting.adapter = paintingAdapter
 
-        binding.floatingActionButton.setOnClickListener {
-            val intent = Intent(requireContext(), AddArtworkActivity::class.java)
-            startActivity(intent)
+        paintingAdapter = PaintingAdapter(paintings)
+
+        with(binding) {
+            recPainting.layoutManager = GridLayoutManager(requireContext(), 2)
+            recPainting.setHasFixedSize(true)
+            recPainting.adapter = paintingAdapter
+
+            // Pindah ke Activity lain dengan explicit intent
+            floatingActionButton.setOnClickListener {
+                startActivity(Intent(requireContext(), AddArtworkActivity::class.java))
+            }
         }
 
+        setupSortSpinner()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        getPainting()
+    }
+
+    private fun setupSortSpinner() {
         val sortOptions = arrayOf(
             "Popularity",
             "Update Date",
             "Author Name (A-Z)",
             "Painting Name (A-Z)"
         )
-        val spinnerAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, sortOptions)
-        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinSortPainting.adapter = spinnerAdapter
-        binding.spinSortPainting.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
 
+        val spinnerAdapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            sortOptions
+        )
+        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+
+        with(binding.spinSortPainting) {
+            adapter = spinnerAdapter
+            onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                 override fun onItemSelected(
                     parent: AdapterView<*>?,
                     view: View?,
@@ -67,16 +85,9 @@ class HomeFragment : Fragment() {
                     sortPainting(position)
                 }
 
-                override fun onNothingSelected(
-                    parent: AdapterView<*>?
-                ) {
-                }
+                override fun onNothingSelected(parent: AdapterView<*>?) {}
             }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        getPainting()
+        }
     }
 
     private fun getPainting() {
@@ -86,15 +97,19 @@ class HomeFragment : Fragment() {
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
             Response.Listener<String> { response ->
+                if (!isAdded) return@Listener
                 Log.d("apiresult", response)
-                if (_binding == null) return@Listener
+
                 try {
                     val obj = JSONObject(response)
+
                     if (obj.optBoolean("success")) {
                         val data = obj.getJSONArray("data")
                         val sType = object : TypeToken<List<Painting>>() {}.type
+
                         paintings.clear()
                         paintings.addAll(Gson().fromJson(data.toString(), sType))
+
                         sortPainting(binding.spinSortPainting.selectedItemPosition)
                     } else {
                         Log.e("apiresult", "Respons tidak sesuai: $response")
@@ -113,42 +128,22 @@ class HomeFragment : Fragment() {
                 return params
             }
         }
+
         q.add(stringRequest)
     }
 
     private fun sortPainting(position: Int) {
-
         when (position) {
-
-            0 -> {
-                paintings.sortByDescending {
-                    it.jumlah_like
-                }
-            }
-
-            1 -> {
-                paintings.sortByDescending {
-                    it.created_at
-                }
-            }
-
-            2 -> {
-                paintings.sortBy {
-                    it.username.lowercase()
-                }
-            }
-
-            3 -> {
-                paintings.sortBy {
-                    it.judul.lowercase()
-                }
-            }
+            0 -> paintings.sortByDescending { it.jumlah_like }
+            1 -> paintings.sortByDescending { it.created_at }
+            2 -> paintings.sortBy { it.username.lowercase() }
+            3 -> paintings.sortBy { it.judul.lowercase() }
         }
         paintingAdapter.notifyDataSetChanged()
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+    companion object {
+        @JvmStatic
+        fun newInstance() = HomeFragment()
     }
 }
