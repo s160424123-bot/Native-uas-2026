@@ -3,6 +3,7 @@ Nama Kelompok : FocusMind
 Nama Anggota : Joescelin Aprillya Djiu / 160424123, Pricillia Celine Sugianto / 160424124, Dina Amelia Binti Piyan Sopian / 160424175
 
 Penggunaan Aplikasi :
+
 Deskripsi : Art Gallery adalah aplikasi Android untuk membagikan dan menjelajahi lukisan. Pengguna dapat login, melihat daftar lukisan, menambah lukisan baru, mencari lukisan, dan membuka detailnya. Data disimpan di database MySQL dan diakses melalui API yang dibuat dengan PHP.
 
 Fitur : 
